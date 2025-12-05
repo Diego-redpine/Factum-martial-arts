@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factum Training | Boxing, Kickboxing, MMA, Jiu Jitsu, CrossFit | Sandy, Utah</title>
+    <meta name="description" content="Your gym for MMA training, boxing, functional fitness, kickboxing, and jiu jitsu in Sandy, Utah. First day free. Unlimited membership just $99.99/month.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Factum brand colors (sampled from current site)
+                        'factum-dark': '#1a1a1a',
+                        'factum-red': '#c41e3a',
+                        'factum-red-dark': '#9a1830',
+                        'factum-gray': '#2d2d2d',
+                        'factum-light': '#f5f5f5',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        .animate-slide-left {
+            animation: slideInLeft 0.7s ease-out forwards;
+        }
+        
+        .animate-slide-right {
+            animation: slideInRight 0.7s ease-out forwards;
+        }
+        
+        /* Scroll reveal - hidden by default */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .reveal-left.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .reveal-right.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* Stagger children animations */
+        .stagger-children > * {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        
+        .stagger-children.revealed > *:nth-child(1) { transition-delay: 0ms; }
+        .stagger-children.revealed > *:nth-child(2) { transition-delay: 100ms; }
+        .stagger-children.revealed > *:nth-child(3) { transition-delay: 200ms; }
+        .stagger-children.revealed > *:nth-child(4) { transition-delay: 300ms; }
+        .stagger-children.revealed > *:nth-child(5) { transition-delay: 400ms; }
+        .stagger-children.revealed > *:nth-child(6) { transition-delay: 500ms; }
+        
+        .stagger-children.revealed > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Card hover effects */
+        .class-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .class-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Button hover effects */
+        .btn-primary {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(196, 30, 58, 0.3);
+        }
+        
+        /* Nav link underline animation */
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #c41e3a;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero gradient overlay */
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(26, 26, 26, 0.7) 50%, rgba(26, 26, 26, 0.4) 100%);
+        }
+        
+        /* Sticky header background transition */
+        .header-scrolled {
+            background-color: rgba(26, 26, 26, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* FAQ accordion */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding-top: 1rem;
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-white text-factum-dark">
+
+    <!-- ========== HEADER ========== -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <!-- TODO: Replace with actual logo from: https://static.wixstatic.com/media/026f30_ebb1b3ec57474d469209a586adb5dd0c~mv2.jpg -->
+                    <div class="w-12 h-12 bg-factum-red rounded-lg flex items-center justify-center transition-transform group-hover:scale-105">
+                        <span class="text-white font-bold text-xl">F</span>
+                    </div>
+                    <div class="hidden sm:block">
+                        <span class="text-white font-bold text-lg">FACTUM</span>
+                        <span class="block text-gray-400 text-xs tracking-wider">TRAINING</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#classes" class="nav-link text-white/90 hover:text-white text-sm font-medium">Classes</a>
+                    <a href="#pricing" class="nav-link text-white/90 hover:text-white text-sm font-medium">Pricing</a>
+                    <a href="#about" class="nav-link text-white/90 hover:text-white text-sm font-medium">About</a>
+                    <a href="#faq" class="nav-link text-white/90 hover:text-white text-sm font-medium">FAQ</a>
+                    <a href="#contact" class="nav-link text-white/90 hover:text-white text-sm font-medium">Contact</a>
+                </nav>
+                
+                <!-- CTA + Phone -->
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="tel:385-251-8378" class="text-white/80 hover:text-white text-sm font-medium transition-colors">
+                        <span class="hidden lg:inline">📞</span> 385-251-8378
+                    </a>
+                    <a href="#free-trial" class="btn-primary bg-factum-red hover:bg-factum-red-dark text-white px-6 py-2.5 rounded-lg font-semibold text-sm">
+                        First Day Free
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-white p-2" aria-label="Open menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-72 bg-factum-dark shadow-2xl lg:hidden">
+            <div class="p-6">
+                <button id="mobile-menu-close" class="text-white/70 hover:text-white mb-8" aria-label="Close menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+                <nav class="flex flex-col gap-4">
+                    <a href="#classes" class="text-white/90 hover:text-white text-lg font-medium py-2 border-b border-white/10">Classes</a>
+                    <a href="#pricing" class="text-white/90 hover:text-white text-lg font-medium py-2 border-b border-white/10">Pricing</a>
+                    <a href="#about" class="text-white/90 hover:text-white text-lg font-medium py-2 border-b border-white/10">About</a>
+                    <a href="#faq" class="text-white/90 hover:text-white text-lg font-medium py-2 border-b border-white/10">FAQ</a>
+                    <a href="#contact" class="text-white/90 hover:text-white text-lg font-medium py-2 border-b border-white/10">Contact</a>
+                    <a href="tel:385-251-8378" class="text-white/80 hover:text-white text-lg font-medium py-2">📞 385-251-8378</a>
+                    <a href="#free-trial" class="btn-primary bg-factum-red text-white px-6 py-3 rounded-lg font-semibold text-center mt-4">
+                        First Day Free
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+        
+        <!-- Background Image -->
+        <!-- TODO: Replace with hero image from current site: https://static.wixstatic.com/media/026f30_07bd7ae022244a78a486f73f0056a93f~mv2.jpg -->
+        <div class="absolute inset-0 bg-factum-dark">
+            <img 
+                src="https://static.wixstatic.com/media/026f30_07bd7ae022244a78a486f73f0056a93f~mv2.jpg/v1/fill/w_1920,h_1080,al_c,q_85,enc_avif,quality_auto/026f30_07bd7ae022244a78a486f73f0056a93f~mv2.jpg" 
+                alt="Factum Training Gym"
+                class="w-full h-full object-cover opacity-60"
+            >
+        </div>
+        
+        <!-- Gradient Overlay -->
+        <div class="hero-overlay absolute inset-0"></div>
+        
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+            <div class="max-w-3xl">
+                
+                <!-- Badge -->
+                <div class="animate-fade-in inline-flex items-center gap-2 bg-factum-red/20 border border-factum-red/40 text-factum-red px-4 py-2 rounded-full mb-6">
+                    <span class="w-2 h-2 bg-factum-red rounded-full animate-pulse"></span>
+                    <span class="text-sm font-semibold text-white">Sandy, Utah's Premier Training Facility</span>
+                </div>
+                
+                <!-- Headline -->
+                <h1 class="animate-fade-in-up text-5xl sm:text-6xl lg:text-7xl font-black text-white leading-tight mb-6" style="animation-delay: 0.1s;">
+                    First Day<br>
+                    <span class="text-factum-red">FREE</span>
+                </h1>
+                
+                <!-- Subheadline -->
+                <p class="animate-fade-in-up text-xl sm:text-2xl text-white/80 mb-4 max-w-xl" style="animation-delay: 0.2s;">
+                    Unlimited membership for just <span class="text-white font-bold">$99.99/month</span>
+                </p>
+                
+                <!-- Disciplines List -->
+                <p class="animate-fade-in-up text-lg text-white/60 mb-10" style="animation-delay: 0.3s;">
+                    CrossFit • Boxing • Kickboxing • Muay Thai • Jiu Jitsu • MMA • Olympic Lifting
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="animate-fade-in-up flex flex-col sm:flex-row gap-4" style="animation-delay: 0.4s;">
+                    <a href="#free-trial" class="btn-primary bg-factum-red hover:bg-factum-red-dark text-white px-8 py-4 rounded-xl font-bold text-lg text-center">
+                        Try Your First Day Free →
+                    </a>
+                    <a href="#classes" class="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-semibold text-lg text-center backdrop-blur-sm border border-white/20 transition-all">
+                        View Classes
+                    </a>
+                </div>
+                
+                <!-- Trust Badge -->
+                <div class="animate-fade-in-up mt-12 flex items-center gap-6 text-white/50 text-sm" style="animation-delay: 0.5s;">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>No contracts</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Cancel anytime</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>All skill levels</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+
+    <!-- ========== CLASSES SECTION ========== -->
+    <section id="classes" class="py-24 bg-factum-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block text-factum-red font-semibold text-sm tracking-wider uppercase mb-4">Training Programs</span>
+                <h2 class="text-4xl sm:text-5xl font-bold text-factum-dark mb-6">
+                    Train Like a Fighter
+                </h2>
+                <p class="text-lg text-gray-600">
+                    From beginners to professional fighters, our world-class coaches will help you reach your goals. Every class is included in your membership.
+                </p>
+            </div>
+            
+            <!-- Classes Grid -->
+            <div class="stagger-children grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Boxing -->
+                <div class="class-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <!-- TODO: Replace with boxing image from site -->
+                    <div class="h-56 bg-factum-gray relative overflow-hidden">
+                        <img 
+                            src="https://static.wixstatic.com/media/026f30_24f1db00f3524af0bbcf6b53496f265b~mv2.jpg/v1/fill/w_600,h_400,al_c,q_80,enc_avif,quality_auto/026f30_24f1db00f3524af0bbcf6b53496f265b~mv2.jpg" 
+                            alt="Boxing Classes"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <span class="absolute bottom-4 left-4 text-white font-bold text-xl">Boxing</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            The Sweet Science. Train with professionals and amateurs alike. Whether you want to compete or just get in amazing shape, we've got you covered.
+                        </p>
+                        <a href="#free-trial" class="inline-flex items-center text-factum-red font-semibold hover:gap-3 gap-2 transition-all">
+                            Try a class <span>→</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Kickboxing / Muay Thai -->
+                <div class="class-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="h-56 bg-factum-gray relative overflow-hidden">
+                        <img 
+                            src="https://static.wixstatic.com/media/026f30_35ad2123757846a68e6e15a367f74535~mv2.jpg/v1/fill/w_600,h_400,al_c,q_80,enc_avif,quality_auto/Muay%20thai%20bag%20drills.jpg" 
+                            alt="Kickboxing Classes"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <span class="absolute bottom-4 left-4 text-white font-bold text-xl">Kickboxing & Muay Thai</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Learn the art of eight limbs. Muay Thai is the de facto striking style of the UFC. Build incredible conditioning while mastering devastating techniques.
+                        </p>
+                        <a href="#free-trial" class="inline-flex items-center text-factum-red font-semibold hover:gap-3 gap-2 transition-all">
+                            Try a class <span>→</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Brazilian Jiu Jitsu -->
+                <div class="class-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="h-56 bg-factum-gray relative overflow-hidden">
+                        <img 
+                            src="https://static.wixstatic.com/media/026f30_46747526226849cc988ed8312ee4a0b6~mv2.jpg/v1/fill/w_600,h_400,al_c,q_80,enc_avif,quality_auto/JIU%20JITSU%20GYM%20SANDY%20UTAH%2013.jpg" 
+                            alt="Brazilian Jiu Jitsu Classes"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <span class="absolute bottom-4 left-4 text-white font-bold text-xl">Brazilian Jiu Jitsu</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            The gentle art. Perfect for self-defense without the striking. Learn how a smaller person can defeat a larger opponent using leverage and technique.
+                        </p>
+                        <a href="#free-trial" class="inline-flex items-center text-factum-red font-semibold hover:gap-3 gap-2 transition-all">
+                            Try a class <span>→</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- CrossFit -->
+                <div class="class-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="h-56 bg-factum-gray relative overflow-hidden">
+                        <img 
+                            src="https://static.wixstatic.com/media/026f30_fc8ec118315148d2a3e43432abb8ea2f~mv2.jpg/v1/fill/w_600,h_400,al_c,q_80,enc_avif,quality_auto/Olympic%20Lifting%20in%20Midvale.jpg" 
+                            alt="CrossFit Classes"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <span class="absolute bottom-4 left-4 text-white font-bold text-xl">CrossFit</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Constantly varied functional movements performed at high intensity. Build strength, conditioning, and mental toughness with our daily WODs.
+                        </p>
+                        <a href="#free-trial" class="inline-flex items-center text-factum-red font-semibold hover:gap-3 gap-2 transition-all">
+                            Try a class <span>→</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- MMA -->
+                <div class="class-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="h-56 bg-factum-gray relative overflow-hidden">
+                        <img 
+                            src="https://static.wixstatic.com/media/026f30_6932f05b470f4bfbacea741806be0b97~mv2.jpg/v1/fill/w_600,h_400,al_c,q_80,enc_avif,quality_auto/MMA%20gym%20in%20Sandy%2C%20UT.jpg" 
+                            alt="MMA Classes"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <span class="absolute bottom-4 left-4 text-white font-bold text-xl">MMA - Mixed Martial Arts</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Put it all together. Combine striking, wrestling, and submission grappling into a complete fighting system. Train the way the pros do.
+                        </p>
+                        <a href="#free-trial" class="inline-flex items-center text-factum-red font-semibold hover:gap-3 gap-2 transition-all">
+                            Try a class <span>→</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Olympic Lifting -->
+                <div class="class-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="h-56 bg-factum-gray relative overflow-hidden">
+                        <img 
+                            src="https://static.wixstatic.com/media/026f30_c903f8d8ef064582bf01dbd4c3ab6798~mv2.jpg/v1/fill/w_600,h_400,al_c,q_80,enc_avif,quality_auto/Factum%20MMA%20Home%20page%20slider%201_edited.jpg" 
+                            alt="Olympic Lifting"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <span class="absolute bottom-4 left-4 text-white font-bold text-xl">Olympic Lifting</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Master the snatch and clean & jerk. Build explosive power and technical precision with dedicated Olympic weightlifting instruction.
+                        </p>
+                        <a href="#free-trial" class="inline-flex items-center text-factum-red font-semibold hover:gap-3 gap-2 transition-all">
+                            Try a class <span>→</span>
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- View Schedule CTA -->
+            <div class="reveal text-center mt-16">
+                <a href="https://www.factumutah.com/class-schedule" target="_blank" class="inline-flex items-center gap-2 bg-factum-dark hover:bg-factum-gray text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all hover:-translate-y-1">
+                    View Full Class Schedule
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== PRICING SECTION ========== -->
+    <section id="pricing" class="py-24 bg-factum-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Left Content -->
+                <div class="reveal-left">
+                    <span class="inline-block text-factum-red font-semibold text-sm tracking-wider uppercase mb-4">Simple Pricing</span>
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-6">
+                        $99.99/month<br>
+                        <span class="text-white/60 text-3xl">All In. Unlimited.</span>
+                    </h2>
+                    <p class="text-xl text-white/70 mb-8">
+                        No frills, no hidden fees, no complex pricing scales. In this age of confusing gym pricing, we believe the simplest solution is the best.
+                    </p>
+                    
+                    <!-- Benefits List -->
+                    <div class="space-y-4 mb-10">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-factum-red/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-factum-red" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <span class="text-lg">Unlimited classes in all disciplines</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-factum-red/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-factum-red" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <span class="text-lg">CrossFit, Boxing, MMA, Jiu Jitsu, Muay Thai, Kickboxing & Olympic Lifting</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-factum-red/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-factum-red" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <span class="text-lg">No 12 or 24-month obligations</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-factum-red/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-factum-red" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <span class="text-lg">Cancel anytime</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#free-trial" class="btn-primary inline-flex items-center gap-2 bg-factum-red hover:bg-factum-red-dark text-white px-8 py-4 rounded-xl font-bold text-lg">
+                        Start Your Free Trial
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                </div>
+                
+                <!-- Right - Pricing Card -->
+                <div class="reveal-right">
+                    <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8 lg:p-12">
+                        <div class="text-center mb-8">
+                            <span class="inline-block bg-factum-red text-white text-sm font-bold px-4 py-1 rounded-full mb-4">MOST POPULAR</span>
+                            <h3 class="text-2xl font-bold mb-2">Unlimited Membership</h3>
+                            <div class="flex items-end justify-center gap-1 mb-2">
+                                <span class="text-6xl font-black">$99</span>
+                                <span class="text-3xl font-bold text-white/60">.99</span>
+                                <span class="text-white/50 mb-2">/mo</span>
+                            </div>
+                            <p class="text-white/60">First day is completely free</p>
+                        </div>
+                        
+                        <div class="border-t border-white/10 pt-8 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>All classes included</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Unlimited training sessions</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Professional coaching</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Full gym facility access</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Month-to-month commitment</span>
+                            </div>
+                        </div>
+                        
+                        <a href="#free-trial" class="block w-full bg-white text-factum-dark text-center font-bold py-4 rounded-xl mt-8 hover:bg-white/90 transition-colors">
+                            Get Started Free
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== ABOUT / WHY FACTUM SECTION ========== -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Image Grid -->
+                <div class="reveal-left grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img 
+                            src="https://static.wixstatic.com/media/026f30_c20e0b713cab436889b72dd0e8157dcd~mv2.jpg/v1/fill/w_400,h_300,al_c,q_80,enc_avif,quality_auto/Boxing%20in%20Midvale%20Utah.jpg" 
+                            alt="Boxing Training"
+                            class="w-full h-40 object-cover rounded-2xl"
+                        >
+                        <img 
+                            src="https://static.wixstatic.com/media/026f30_826ec3eeb7e44de39e9e9d14195bce9a~mv2.jpg/v1/fill/w_400,h_400,al_c,q_80,enc_avif,quality_auto/Jiu%20Jitsu%20West%20Jordan%202.jpg" 
+                            alt="Jiu Jitsu Training"
+                            class="w-full h-56 object-cover rounded-2xl"
+                        >
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <img 
+                            src="https://static.wixstatic.com/media/026f30_c71b202a76d447cf9188ba3c1a96e2d7~mv2.jpg/v1/fill/w_400,h_400,al_c,q_80,enc_avif,quality_auto/Boxing%20in%20Sandy%20UT.jpg" 
+                            alt="Boxing Sandy UT"
+                            class="w-full h-56 object-cover rounded-2xl"
+                        >
+                        <img 
+                            src="https://static.wixstatic.com/media/026f30_5f78fb325f7d47e394a834c199f9f787~mv2.jpg/v1/fill/w_400,h_300,al_c,q_80,enc_avif,quality_auto/JIU%20JITSU%20GYM%20SANDY%20UTAH%2017.jpg" 
+                            alt="Jiu Jitsu Gym"
+                            class="w-full h-40 object-cover rounded-2xl"
+                        >
+                    </div>
+                </div>
+                
+                <!-- Content -->
+                <div class="reveal-right">
+                    <span class="inline-block text-factum-red font-semibold text-sm tracking-wider uppercase mb-4">Why Factum?</span>
+                    <h2 class="text-4xl sm:text-5xl font-bold text-factum-dark mb-6">
+                        Premier Training in the Mountain West
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Factum is one of the premier martial arts and fitness facilities in the Mountain West. We train professionals and amateurs, fighters and individuals looking to get into and stay in shape.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8">
+                        Our coaches have over 15 years of experience and have traveled with athletes to tournaments across the country—from Las Vegas to New Jersey to Los Angeles. Whether you want to compete or just want a killer workout, we'll meet you where you are.
+                    </p>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-8 py-8 border-y border-gray-200">
+                        <div class="text-center">
+                            <div class="text-4xl font-black text-factum-red mb-1">15+</div>
+                            <div class="text-sm text-gray-500">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-black text-factum-red mb-1">6</div>
+                            <div class="text-sm text-gray-500">Training Programs</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-black text-factum-red mb-1">100%</div>
+                            <div class="text-sm text-gray-500">All Levels Welcome</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <a href="https://www.factumutah.com/gym-coaching-staff" target="_blank" class="inline-flex items-center gap-2 text-factum-red font-semibold hover:gap-3 transition-all">
+                            Meet Our Coaches <span>→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== FAQ SECTION ========== -->
+    <section id="faq" class="py-24 bg-factum-light">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="reveal text-center mb-16">
+                <span class="inline-block text-factum-red font-semibold text-sm tracking-wider uppercase mb-4">Common Questions</span>
+                <h2 class="text-4xl sm:text-5xl font-bold text-factum-dark mb-6">
+                    What to Expect
+                </h2>
+                <p class="text-lg text-gray-600">
+                    New to martial arts or CrossFit? Here's everything you need to know before your first class.
+                </p>
+            </div>
+            
+            <!-- FAQ Items -->
+            <div class="reveal space-y-4">
+                
+                <!-- FAQ Item 1 -->
+                <div class="faq-item bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between p-6 text-left">
+                        <span class="text-lg font-semibold text-factum-dark pr-4">Do you train beginners?</span>
+                        <svg class="faq-icon w-5 h-5 text-factum-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            Absolutely! If it's your first class, we aren't going to send you to the wolves. You'll get plenty of one-on-one time and make sure you understand the fundamentals. At Factum, you can get as little or as much sparring (contact) as you'd like. Want to be a hero against a bag for your whole career? No problem, it's a great workout!
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="faq-item bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between p-6 text-left">
+                        <span class="text-lg font-semibold text-factum-dark pr-4">What should I bring to my first class?</span>
+                        <svg class="faq-icon w-5 h-5 text-factum-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            Just bring yourself and clothes you'd like to work out in. Your first practice will focus mainly on form. For boxing, we'll give you wrist wraps for your first class (but we recommend getting your own). For Jiu Jitsu, if you don't have a gi, no problem—we'll get you incorporated without one, or you can borrow a loaner gi.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="faq-item bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between p-6 text-left">
+                        <span class="text-lg font-semibold text-factum-dark pr-4">Will I get beaten up every day in Jiu Jitsu?</span>
+                        <svg class="faq-icon w-5 h-5 text-factum-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            Brazilian Jiu Jitsu is not a striking self-defense—it's a grappling self-defense. The great thing about Jiu Jitsu is the moment you start feeling any pain, you simply tap your opponent on the body, and they stop. We put a huge focus on the respect of your opponent. We typically put beginners with beginners and advanced with advanced.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="faq-item bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between p-6 text-left">
+                        <span class="text-lg font-semibold text-factum-dark pr-4">Is Jiu Jitsu good for women's self-defense?</span>
+                        <svg class="faq-icon w-5 h-5 text-factum-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            If we had to pick only one self-defense for a woman to learn, it would be jiu-jitsu. It focuses mainly on how a smaller opponent can defeat a larger assailant through joint-locks, control, and chokes. Any decent Jiu-Jitsu school will teach you (as a 100-pound person) effective techniques against a much larger attacker.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 5 -->
+                <div class="faq-item bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between p-6 text-left">
+                        <span class="text-lg font-semibold text-factum-dark pr-4">Do you travel to tournaments with athletes?</span>
+                        <svg class="faq-icon w-5 h-5 text-factum-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            Yes! We love traveling to tournaments and cornering our fighters. Our coaches have traveled with the team to Las Vegas, New Jersey, Albuquerque, Los Angeles, Texas, and Farmington, UT for various jiu jitsu and MMA tournaments.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 6 -->
+                <div class="faq-item bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between p-6 text-left">
+                        <span class="text-lg font-semibold text-factum-dark pr-4">Is your Jiu Jitsu Gi or No-Gi?</span>
+                        <svg class="faq-icon w-5 h-5 text-factum-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            Our jiu jitsu classes on Tuesday and Thursday nights are gi, but we incorporate a lot of jiu jitsu elements in our MMA classes Monday through Thursday that are No-Gi. Either way, if you don't have a gi on your first day, we'll get you set up.
+                        </p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== FREE TRIAL CTA SECTION ========== -->
+    <section id="free-trial" class="py-24 bg-factum-red relative overflow-hidden">
+        
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\"><circle cx=\"40\" cy=\"40\" r=\"2\" fill=\"white\"/></svg>'); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <div class="reveal">
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-6">
+                    Your First Day is Free
+                </h2>
+                <p class="text-xl text-white/80 mb-10 max-w-2xl mx-auto">
+                    Ready to start your training journey? Come try any class—no commitment, no pressure. Just show up and experience what Factum is all about.
+                </p>
+                
+                <a href="https://www.factumutah.com/gym-trial-day" target="_blank" class="inline-flex items-center gap-3 bg-white text-factum-red px-10 py-5 rounded-xl font-bold text-xl hover:bg-white/90 transition-all hover:-translate-y-1 hover:shadow-2xl">
+                    Sign Up For Your Free Day
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </a>
+                
+                <p class="mt-6 text-white/60 text-sm">
+                    No credit card required • No obligation • All skill levels welcome
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== CONTACT / LOCATION SECTION ========== -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid lg:grid-cols-2 gap-16">
+                
+                <!-- Contact Info -->
+                <div class="reveal-left">
+                    <span class="inline-block text-factum-red font-semibold text-sm tracking-wider uppercase mb-4">Get In Touch</span>
+                    <h2 class="text-4xl sm:text-5xl font-bold text-factum-dark mb-6">
+                        Come Visit Us
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-10">
+                        Stop by for a tour anytime during class hours. We'd love to show you around and answer any questions about our programs.
+                    </p>
+                    
+                    <!-- Contact Details -->
+                    <div class="space-y-6">
+                        
+                        <!-- Address -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-factum-light rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-factum-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-factum-dark mb-1">Address</h3>
+                                <p class="text-gray-600">8383 South 700 West<br>Sandy, UT 84070</p>
+                                <a href="https://maps.google.com/?q=8383+South+700+West+Sandy+UT+84070" target="_blank" class="text-factum-red text-sm font-medium mt-2 inline-block hover:underline">
+                                    Get Directions →
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Phone -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-factum-light rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-factum-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-factum-dark mb-1">Phone</h3>
+                                <a href="tel:385-251-8378" class="text-gray-600 hover:text-factum-red transition-colors">385-251-8378</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-factum-light rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-factum-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-factum-dark mb-1">Email</h3>
+                                <a href="mailto:factumutah@gmail.com" class="text-gray-600 hover:text-factum-red transition-colors">factumutah@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="mt-10">
+                        <h3 class="font-semibold text-factum-dark mb-4">Follow Us</h3>
+                        <div class="flex gap-4">
+                            <a href="https://www.facebook.com/TeamFactum/" target="_blank" class="w-12 h-12 bg-factum-light hover:bg-factum-red text-factum-dark hover:text-white rounded-xl flex items-center justify-center transition-all">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                            </a>
+                            <a href="https://www.instagram.com/factumutah/" target="_blank" class="w-12 h-12 bg-factum-light hover:bg-factum-red text-factum-dark hover:text-white rounded-xl flex items-center justify-center transition-all">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                            </a>
+                            <a href="https://www.youtube.com/channel/UCLjVbvdqxoN6Xfeg3z4bRRQ" target="_blank" class="w-12 h-12 bg-factum-light hover:bg-factum-red text-factum-dark hover:text-white rounded-xl flex items-center justify-center transition-all">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            </a>
+                            <a href="https://www.yelp.com/biz/factum-training-sandy" target="_blank" class="w-12 h-12 bg-factum-light hover:bg-factum-red text-factum-dark hover:text-white rounded-xl flex items-center justify-center transition-all">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.16 12.594l-4.995 1.433c-.96.276-1.74-.8-1.176-1.63l2.905-4.308a1.072 1.072 0 011.596-.206 9.194 9.194 0 012.364 3.252 1.073 1.073 0 01-.694 1.459zm-3.17 5.478l-4.76-2.158c-.89-.403-.9-1.67-.016-2.088l4.706-2.23a1.073 1.073 0 011.478.504 9.194 9.194 0 01.478 3.94 1.073 1.073 0 01-1.284.971 1.072 1.072 0 01-.603.06zm-6.217 2.292l-.305-5.28c-.057-.99 1.164-1.533 1.848-.82l3.525 3.67a1.073 1.073 0 01-.28 1.67 9.196 9.196 0 01-3.66 1.406 1.073 1.073 0 01-1.128-.646zm-3.626-6.09l4.215-3.078c.787-.576 1.85.116 1.608 1.046l-1.248 4.793a1.073 1.073 0 01-1.556.666 9.194 9.194 0 01-2.755-2.624 1.073 1.073 0 01-.264-.802zm1.612-7.58a9.194 9.194 0 013.652-1.462 1.073 1.073 0 011.143.625l.367 5.277c.069.99-1.139 1.555-1.832.856L8.563 8.278a1.073 1.073 0 01.196-1.583z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Map Embed -->
+                <div class="reveal-right">
+                    <div class="bg-factum-light rounded-3xl overflow-hidden h-full min-h-[400px]">
+                        <!-- TODO: Replace with actual Google Maps embed or static map image -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3028.9076891684994!2d-111.90086068461!3d40.58283997934696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87528e4e0b8f8b0b%3A0x8c7c7c7c7c7c7c7c!2s8383%20S%20700%20W%2C%20Sandy%2C%20UT%2084070!5e0!3m2!1sen!2sus!4v1629999999999!5m2!1sen!2sus"
+                            class="w-full h-full min-h-[400px]"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-factum-dark text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-factum-red rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">F</span>
+                        </div>
+                        <div>
+                            <span class="text-white font-bold text-lg">FACTUM</span>
+                            <span class="block text-gray-400 text-xs tracking-wider">TRAINING</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 max-w-md mb-6">
+                        Your gym for MMA training, boxing, functional fitness, kickboxing, and jiu jitsu in Sandy, Utah.
+                    </p>
+                    <p class="text-gray-500 text-sm">
+                        8383 South 700 West, Sandy, UT 84070<br>
+                        Tel: 385-251-8378 | factumutah@gmail.com
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#classes" class="text-gray-400 hover:text-white transition-colors">Classes</a></li>
+                        <li><a href="https://www.factumutah.com/class-schedule" target="_blank" class="text-gray-400 hover:text-white transition-colors">Schedule</a></li>
+                        <li><a href="#pricing" class="text-gray-400 hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="https://www.factumutah.com/gym-coaching-staff" target="_blank" class="text-gray-400 hover:text-white transition-colors">Coaches</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Programs -->
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Programs</h4>
+                    <ul class="space-y-3">
+                        <li><a href="https://www.factumutah.com/boxing-classes-training" target="_blank" class="text-gray-400 hover:text-white transition-colors">Boxing</a></li>
+                        <li><a href="https://www.factumutah.com/kickboxing-muay-thai-classes" target="_blank" class="text-gray-400 hover:text-white transition-colors">Kickboxing</a></li>
+                        <li><a href="https://www.factumutah.com/jiu-jitsu-classes" target="_blank" class="text-gray-400 hover:text-white transition-colors">Jiu Jitsu</a></li>
+                        <li><a href="https://www.factumutah.com/crossfit-training" target="_blank" class="text-gray-400 hover:text-white transition-colors">CrossFit</a></li>
+                        <li><a href="https://www.factumutah.com/mma-classes" target="_blank" class="text-gray-400 hover:text-white transition-colors">MMA</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">
+                    © 2024 FACTUM TRAINING ltd. All rights reserved.
+                </p>
+                <div class="flex gap-4">
+                    <a href="https://www.facebook.com/TeamFactum/" target="_blank" class="text-gray-500 hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/factumutah/" target="_blank" class="text-gray-500 hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                    <a href="https://www.youtube.com/channel/UCLjVbvdqxoN6Xfeg3z4bRRQ" target="_blank" class="text-gray-500 hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ===== HEADER SCROLL EFFECT =====
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+        
+        
+        // ===== MOBILE MENU =====
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+        
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        
+        // ===== SCROLL REVEAL ANIMATIONS =====
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger-children');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+        
+        
+        // ===== FAQ ACCORDION =====
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const trigger = item.querySelector('.faq-trigger');
+            
+            trigger.addEventListener('click', () => {
+                // Close other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+        
+        
+        // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const headerHeight = header.offsetHeight;
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
